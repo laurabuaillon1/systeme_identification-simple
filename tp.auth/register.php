@@ -10,7 +10,7 @@ require_once 'db.php';
 /*********************************/
 if ($_SERVER["REQUEST_METHOD"] === 'POST') { 
     
-    //récupérer information du formulaire en bas
+    //récupérer information du formulaire HTML en bas
     $email = $_POST["email"];                //creation variable pour reutiliser les données envoyés par le formulaire html (email dans ce cas)
     $password = $_POST["password"];            //creation variable pour reutiliser les données envoyés par le formulaire html (password dans ce cas)
 
@@ -22,16 +22,17 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
     //
     $result = $control->fetch();
 
-    
+    //Boucle sur le resultat
     if($result) {
-        echo "cet email est déjà pris";
+        echo "cet email est déjà pris"; //affiche email si déjà pris
     }
     else{
-        $hash = password_hash($password,PASSWORD_ARGON2ID);
-        $insert = $pdo->prepare("INSERT INTO users (email,password)Values(:email,:password)");
+        $hash = password_hash($password,PASSWORD_ARGON2ID); //hasher le mot de passe
+        $insert = $pdo->prepare("INSERT INTO users (email,password)Values(:email,:password)");//
         $insert->execute([":email"=>$email,":password"=>$hash]);
         
-        header("Location: login.php");
+        header("Location: login.php");// redirection vers une autre page
+        exit; //IMPORTANT!Sinon le code continuera de s'éxécuter après
     }
 }
 
